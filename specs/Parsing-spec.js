@@ -341,6 +341,32 @@ describe("Parsing Module", function() {
 			expect(Date.parse("tomorrow 18:00").getTime()).toBe(d.getTime());
 			expect(Date.parse("tomorrow 18").getTime()).toBe(d.getTime());
 		});
+		it("3 days ago", function () {
+			var d = Date.today().add(-3).days();
+			expect(Date.parse("3 days ago").getTime()).toBe(d.getTime());
+		});
+		it("13 months ago", function () {
+			var d = Date.today().add(-13).months();
+			expect(Date.parse("13 months ago").getTime()).toBe(d.getTime());
+		});
+		it("2 weeks before", function () {
+			var d = Date.today().add(-2).weeks();
+			expect(Date.parse("2 weeks before").getTime()).toBe(d.getTime());
+		});
+	});
+	describe("only treats a string as a subtraction when it is one", function() {
+		it("does not add a minus sign to normal dates", function () {
+			expect(Date.Parsing.Normalizer.parse("March 12")).toBe("March 12");
+			expect(Date.Parsing.Normalizer.parse("30 Dec 2011")).toBe("30 December 2011");
+		});
+		it("still adds a minus sign for 'ago'", function () {
+			expect(Date.Parsing.Normalizer.parse("3 days ago")).toBe("-3 days ");
+		});
+		it("March 12 (no year) is in the current year", function () {
+			var d = Date.today().set({month: 2, day: 12});
+			expect(Date.parse("March 12").getTime()).toBe(d.getTime());
+			expect(Date.parse("12 March").getTime()).toBe(d.getTime());
+		});
 	});
 	describe("can parse Timezones correctly", function() {
 		it("defaults to local timezone", function (){
