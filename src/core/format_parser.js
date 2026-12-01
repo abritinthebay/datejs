@@ -356,6 +356,11 @@
 		},
 		stringReplaceFuncs: function (s) {
 			for (var i=0; i < this.replaceFuncs.length; i++) {
+				if (this.replaceFuncs[i][2] && !this.replaceFuncs[i][0].test(s)) {
+					// the post-process step (eg: prefixing "-" for "X ago") must only
+					// run when the pattern matched, otherwise every string gets it.
+					continue;
+				}
 				s = s.replace(this.replaceFuncs[i][0], this.replaceFuncs[i][1]);
 				if(this.replaceFuncs[i][2]) {
 					s = this.replaceFuncs[i][2](s);
